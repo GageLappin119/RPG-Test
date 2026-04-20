@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://srlk8uq5h00f"]
+
+[ext_resource type="Script" uid="uid://bllooiaturkuk" path="res://Scripts/PatrolEnemy.gd" id="1_mf6sh"]
+[ext_resource type="PackedScene" uid="uid://b1jigf4cap0sb" path="res://Assets/Enemies/Overworld Enemies/Overworld_Enemies.tscn" id="1_sjbx8"]
+
+[node name="PatrolEnemy" type="PathFollow3D"]
+progress = 2210.648
+rotation_mode = 0
+script = ExtResource("1_mf6sh")
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("1_sjbx8")]

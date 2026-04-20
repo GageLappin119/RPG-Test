@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="EncounterProfile" load_steps=5 format=3 uid="uid://ds0uaa2v4mb06"]
+
+[ext_resource type="Script" uid="uid://cukmkowu0jke8" path="res://Assets/Resources/EnemyData.gd" id="1_c2xfl"]
+[ext_resource type="Resource" uid="uid://bxqhcwxrdie63" path="res://Assets/Enemies/Flying Bozo.tres" id="2_0vch5"]
+[ext_resource type="Resource" uid="uid://bmox5a0gnxd51" path="res://Assets/Enemies/Goomba.tres" id="3_nd6pk"]
+[ext_resource type="Script" uid="uid://s17e7q011ige" path="res://Assets/Resources/EncounterProfile.gd" id="4_nyaf5"]
+
+[resource]
+script = ExtResource("4_nyaf5")
+trigger_enemy = ExtResource("2_0vch5")
+battle_squad = Array[ExtResource("1_c2xfl")]([ExtResource("2_0vch5"), ExtResource("3_nd6pk"), ExtResource("2_0vch5")])
+metadata/_custom_type_script = "uid://s17e7q011ige"

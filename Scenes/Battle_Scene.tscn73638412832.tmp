@@ -1,0 +1,110 @@
+[gd_scene load_steps=4 format=3 uid="uid://u0fj1tywmby6"]
+
+[ext_resource type="Script" uid="uid://cvva63gdylhai" path="res://Scripts/battle.gd" id="1_k7uhl"]
+[ext_resource type="PackedScene" uid="uid://dvlmhnug25i7h" path="res://Assets/Player dude.tscn" id="1_udf6e"]
+[ext_resource type="PackedScene" uid="uid://goc1fp84gndf" path="res://Assets/Enemy Dude.tscn" id="2_xo6tu"]
+
+[node name="BattleScene" type="Node2D" node_paths=PackedStringArray("menu_rect", "player", "enemies_list")]
+script = ExtResource("1_k7uhl")
+menu_rect = NodePath("Base Menu/ColorRect")
+turnCount = null
+player = NodePath("PlayerDude")
+enemy_scene = ExtResource("2_xo6tu")
+enemies_list = [null]
+
+[node name="PlayerDude" parent="." instance=ExtResource("1_udf6e")]
+position = Vector2(101, 189)
+sprite_scale = Vector2(4, 4)
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(571, 353)
+
+[node name="EnemyDude" parent="." instance=ExtResource("2_xo6tu")]
+position = Vector2(953, 186)
+
+[node name="Base Menu" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Base Menu"]
+offset_left = -8.0
+offset_top = 328.0
+offset_right = 1149.0
+offset_bottom = 679.0
+color = Color(0, 0, 0, 1)
+
+[node name="Attack_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 61.0
+offset_right = 141.0
+offset_bottom = 101.0
+
+[node name="Item_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 163.0
+offset_right = 144.0
+offset_bottom = 203.0
+
+[node name="Special_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 59.0
+offset_right = 309.0
+offset_bottom = 99.0
+
+[node name="Menu_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 158.0
+offset_right = 310.0
+offset_bottom = 198.0
+
+[node name="Label" type="Label" parent="Base Menu"]
+offset_left = 153.0
+offset_top = 395.0
+offset_right = 203.0
+offset_bottom = 418.0
+text = "Attack"
+
+[node name="Label2" type="Label" parent="Base Menu"]
+offset_left = 156.0
+offset_top = 497.0
+offset_right = 206.0
+offset_bottom = 520.0
+text = "Items"
+
+[node name="Label3" type="Label" parent="Base Menu"]
+offset_left = 329.0
+offset_top = 389.0
+offset_right = 384.0
+offset_bottom = 412.0
+text = "Special"
+
+[node name="Header" type="ColorRect" parent="Base Menu"]
+offset_top = 32.0
+offset_right = 1146.0
+offset_bottom = 72.0
+color = Color(0.25361875, 0.75694066, 0.68514246, 1)
+
+[node name="Health" type="Label" parent="Base Menu/Header"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 56.0
+offset_bottom = 27.0
+text = "HP: "
+
+[node name="Exp" type="Label" parent="Base Menu/Header"]
+layout_mode = 0
+offset_left = 972.0
+offset_top = 5.0
+offset_right = 1012.0
+offset_bottom = 28.0
+text = "EXP: "
+
+[node name="Label4" type="Label" parent="Base Menu"]
+offset_left = 327.0
+offset_top = 490.0
+offset_right = 382.0
+offset_bottom = 513.0
+text = "Menu"

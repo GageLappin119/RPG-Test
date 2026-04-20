@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3 uid="uid://hjcjb0dk13px"]
+
+[ext_resource type="Script" uid="uid://be4mo8bvy4m5f" path="res://Assets/Resources/Attacks.gd" id="1_ckm1u"]
+[ext_resource type="Script" uid="uid://cukmkowu0jke8" path="res://Assets/Resources/EnemyData.gd" id="2_wk1kg"]
+[ext_resource type="Texture2D" uid="uid://ny2l43ito1wj" path="res://Assets/Sprites/Slime dude.png" id="3_wk1kg"]
+
+[sub_resource type="Resource" id="Resource_wk1kg"]
+script = ExtResource("1_ckm1u")
+attack_name = "Lick"
+metadata/_custom_type_script = "uid://be4mo8bvy4m5f"
+
+[sub_resource type="Resource" id="Resource_7sik4"]
+script = ExtResource("1_ckm1u")
+attack_name = "Ooze"
+special_function = "split_in_two"
+metadata/_custom_type_script = "uid://be4mo8bvy4m5f"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_wk1kg"]
+radius = 2.13
+height = 4.26
+
+[resource]
+script = ExtResource("2_wk1kg")
+unique_id = "Slime"
+name = "Slime blob"
+max_hp = 10
+cur_hp = 10
+sprite = ExtResource("3_wk1kg")
+attack_list = Array[ExtResource("1_ckm1u")]([SubResource("Resource_wk1kg"), SubResource("Resource_7sik4")])
+overworld_sprite = ExtResource("3_wk1kg")
+world_collision_shape = SubResource("CapsuleShape3D_wk1kg")
+metadata/_custom_type_script = "uid://cukmkowu0jke8"

@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3 uid="uid://cyeyqt7wrh34o"]
+
+[ext_resource type="Script" uid="uid://dijxkvb7a30vx" path="res://Scripts/Area_Management.gd" id="1_hk41u"]
+[ext_resource type="PackedScene" uid="uid://bqgbnn27ep0xb" path="res://PlayerGirl.tscn" id="2_v1vyj"]
+[ext_resource type="PackedScene" uid="uid://b1jigf4cap0sb" path="res://Assets/Enemies/Overworld Enemies/Overworld_Enemies.tscn" id="3_3a7ao"]
+[ext_resource type="Resource" uid="uid://hjcjb0dk13px" path="res://Assets/Enemies/Slime Guy.tres" id="4_gup1w"]
+[ext_resource type="PackedScene" uid="uid://srlk8uq5h00f" path="res://Assets/Enemies/Overworld Enemies/PatrolEnemy.tscn" id="5_mhlns"]
+[ext_resource type="Resource" uid="uid://bmox5a0gnxd51" path="res://Assets/Enemies/Goomba.tres" id="6_6atk2"]
+[ext_resource type="PackedScene" uid="uid://cclpnb7no4emo" path="res://Assets/Resources/Zone.tscn" id="7_6atk2"]
+[ext_resource type="PackedScene" uid="uid://c0kxdl5w0g60y" path="res://Assets/3D Assets/Cheese_Box.glb" id="9_02nm8"]
+[ext_resource type="PackedScene" uid="uid://dvofhsp27lwoq" path="res://Assets/3D Assets/FinalFinal.glb" id="9_lu36h"]
+[ext_resource type="PackedScene" uid="uid://ckf8rehi7fbs1" path="res://Assets/3D Assets/casdfa.glb" id="10_02nm8"]
+
+[sub_resource type="Curve3D" id="Curve3D_3a7ao"]
+closed = true
+bake_interval = 0.01
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -2.923047, -0.69582486, -1.0150175, 0, 0, 0, 0, 0, 0, 0.09454304, -0.7821921, -1.2613449),
+"tilts": PackedFloat32Array(0, 0)
+}
+point_count = 2
+
+[node name="Node3D" type="Node3D" node_paths=PackedStringArray("Zone_List", "player")]
+script = ExtResource("1_hk41u")
+Zone_List = [NodePath("Zone")]
+player = NodePath("PlayerGirl")
+
+[node name="PlayerGirl" parent="." instance=ExtResource("2_v1vyj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.264208, 0.5232811, 5.696857)
+
+[node name="Camera3D" type="Camera3D" parent="PlayerGirl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.042126656, 0.57572895, 1.1492729)
+fov = 84.148506
+
+[node name="CharacterBody3D2" parent="." instance=ExtResource("3_3a7ao")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2415243, 2.4825454, 4.4339104)
+stats = ExtResource("4_gup1w")
+
+[node name="Path3D" type="Path3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0077443123, 0.9605428, 5.2147527)
+curve = SubResource("Curve3D_3a7ao")
+
+[node name="PatrolEnemy" parent="Path3D" instance=ExtResource("5_mhlns")]
+transform = Transform3D(1, 0, 0, 0, 0.9999992, 0, 0, 0, 1, -0.9042759, -0.75360465, -1.1798109)
+progress = 4.0314093
+enemy_data = ExtResource("6_6atk2")
+patrol_speed = 1.0
+map_id = "0"
+
+[node name="Zone" parent="." instance=ExtResource("7_6atk2")]
+transform = Transform3D(-0.019245025, 0, -0.24925816, 0, 0.25, 0, 0.24925816, 0, -0.019245025, -0.41371012, 0.03421211, 5.7223096)
+Connector_name = "Test_Zone"
+Transporting_Scene = "res://Scenes/Testing.tscn"
+Zone_location = Vector3(0.19758576, 0.11284509, 5.7695074)
+
+[node name="FinalFinal" parent="." instance=ExtResource("9_lu36h")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3238869, 0, 5.833422)
+
+[node name="Cheese_Box" parent="." instance=ExtResource("9_02nm8")]
+transform = Transform3D(-0.17039873, 0, -0.98537517, 0, 1, 0, 0.98537517, 0, -0.17039873, -10.813421, 0, 3.7619371)
+
+[node name="casdfa" parent="." instance=ExtResource("10_02nm8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.934, 0.68109083, 5.851807)
+
+[editable path="FinalFinal"]

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Items" load_steps=3 format=3 uid="uid://bxtweu0f8pek1"]
+
+[ext_resource type="Script" uid="uid://cmdtqgk5guwy" path="res://Assets/Resources/Items.gd" id="1_4d30n"]
+[ext_resource type="Texture2D" uid="uid://cn8werb77eyvc" path="res://Assets/Sprites/Warm_Milk.png" id="1_fgo0h"]
+
+[resource]
+script = ExtResource("1_4d30n")
+item_sprite = ExtResource("1_fgo0h")
+item_name = "Warm_Milk"
+item_description = "Fully restores all stats"
+health_to_restore = 100
+magic_to_restore = 100
+metadata/_custom_type_script = "uid://cmdtqgk5guwy"

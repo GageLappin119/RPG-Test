@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=8 format=3 uid="uid://bxqhcwxrdie63"]
+
+[ext_resource type="Script" uid="uid://be4mo8bvy4m5f" path="res://Assets/Resources/Attacks.gd" id="1_31wax"]
+[ext_resource type="Texture2D" uid="uid://6hcs3y5n1i82" path="res://Assets/Sprites/Enemy.png" id="2_34a2y"]
+[ext_resource type="Script" uid="uid://cukmkowu0jke8" path="res://Assets/Resources/EnemyData.gd" id="2_fywqn"]
+[ext_resource type="Texture2D" uid="uid://rt2s63supyse" path="res://Assets/Sprites/Flying Bozo.png" id="3_fywqn"]
+
+[sub_resource type="Resource" id="Resource_34a2y"]
+script = ExtResource("1_31wax")
+attack_name = "Dive Bomb"
+metadata/_custom_type_script = "uid://be4mo8bvy4m5f"
+
+[sub_resource type="Resource" id="Resource_3lkk8"]
+script = ExtResource("1_31wax")
+attack_name = "Peck"
+metadata/_custom_type_script = "uid://be4mo8bvy4m5f"
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_fywqn"]
+
+[resource]
+script = ExtResource("2_fywqn")
+unique_id = "goomboid_2"
+name = "Flying Bozo"
+max_hp = 3
+cur_hp = 3
+sprite = ExtResource("3_fywqn")
+attack_list = Array[ExtResource("1_31wax")]([SubResource("Resource_34a2y"), SubResource("Resource_3lkk8")])
+overworld_sprite = ExtResource("2_34a2y")
+world_collision_shape = SubResource("CapsuleShape3D_fywqn")
+metadata/_custom_type_script = "uid://cukmkowu0jke8"

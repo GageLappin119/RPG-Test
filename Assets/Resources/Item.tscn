@@ -1,0 +1,80 @@
+[gd_scene load_steps=5 format=3 uid="uid://bwqpkn5p0k7ho"]
+
+[ext_resource type="Texture2D" uid="uid://yh218xlnuepc" path="res://Assets/Sprites/Cheese.png" id="1_aikkf"]
+[ext_resource type="Texture2D" uid="uid://b0on06md5o04l" path="res://Assets/Sprites/Select Arrow.png" id="2_42wou"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_aikkf"]
+bg_color = Color(0.45250845, 0.4604814, 0.7868713, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_blend = true
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_42wou"]
+bg_color = Color(0.6, 0.6, 0.6, 0.8117647)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="Item" type="Control"]
+layout_mode = 3
+anchor_right = 0.5
+anchor_bottom = 0.061000004
+offset_right = 10.0
+offset_bottom = 14.119995
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(40, 25)
+texture = ExtResource("1_aikkf")
+
+[node name="Item_Name" type="Label" parent="."]
+layout_mode = 0
+offset_left = 63.0
+offset_top = 8.0
+offset_right = 739.0
+offset_bottom = 72.0
+text = "Cheese"
+
+[node name="Sprite2D2" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(257, 21)
+rotation = 1.5707964
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_42wou")
+
+[node name="Panel" type="Panel" parent="."]
+show_behind_parent = true
+layout_mode = 0
+offset_left = 7.0
+offset_top = -2.0
+offset_right = 279.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aikkf")
+
+[node name="Panel2" type="Panel" parent="."]
+visible = false
+show_behind_parent = true
+z_index = 1
+layout_mode = 0
+offset_left = 8.0
+offset_top = -2.0
+offset_right = 280.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_aikkf")
+
+[node name="Panel3" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = -3.0
+offset_right = 279.0
+offset_bottom = 42.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_42wou")

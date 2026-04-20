@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterProfile" load_steps=4 format=3 uid="uid://utcw1ck48vdm"]
+
+[ext_resource type="Script" uid="uid://cukmkowu0jke8" path="res://Assets/Resources/EnemyData.gd" id="1_6ajfb"]
+[ext_resource type="Resource" uid="uid://bmox5a0gnxd51" path="res://Assets/Enemies/Goomba.tres" id="2_5w328"]
+[ext_resource type="Script" uid="uid://s17e7q011ige" path="res://Assets/Resources/EncounterProfile.gd" id="2_8hh26"]
+
+[resource]
+script = ExtResource("2_8hh26")
+trigger_enemy = ExtResource("2_5w328")
+battle_squad = Array[ExtResource("1_6ajfb")]([ExtResource("2_5w328"), ExtResource("2_5w328")])
+metadata/_custom_type_script = "uid://s17e7q011ige"

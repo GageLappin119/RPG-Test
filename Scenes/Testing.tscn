@@ -1,0 +1,45 @@
+[gd_scene load_steps=8 format=3 uid="uid://dwcew48jfvehf"]
+
+[ext_resource type="Script" uid="uid://dijxkvb7a30vx" path="res://Scripts/Area_Management.gd" id="1_4y0hx"]
+[ext_resource type="PackedScene" uid="uid://cybjy3qgnm2an" path="res://Assets/3D Assets/Base-Template2.glb" id="1_50pdt"]
+[ext_resource type="PackedScene" uid="uid://cclpnb7no4emo" path="res://Assets/Resources/Zone.tscn" id="2_8e680"]
+[ext_resource type="PackedScene" uid="uid://bqgbnn27ep0xb" path="res://PlayerGirl.tscn" id="3_8e680"]
+[ext_resource type="PackedScene" uid="uid://srlk8uq5h00f" path="res://Assets/Enemies/Overworld Enemies/PatrolEnemy.tscn" id="5_7mle0"]
+[ext_resource type="Resource" uid="uid://hjcjb0dk13px" path="res://Assets/Enemies/Slime Guy.tres" id="6_xgmvj"]
+
+[sub_resource type="Curve3D" id="Curve3D_7wycu"]
+closed = true
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, -1.57723, 0.4715519, -2.4799724, 0, 0, 0, 0, 0, 0, 0.3457831, 0.67364717, -2.6369638, 0, 0, 0, 0, 0, 0, 1.8600911, 0.39875138, -0.0907557, 0, 0, 0, 0, 0, 0, -1.6616815, 0.4964782, -0.8967347),
+"tilts": PackedFloat32Array(0, 1.1738106, 0, 0)
+}
+point_count = 4
+
+[node name="Testing" type="Node3D" node_paths=PackedStringArray("Zone_List", "player")]
+script = ExtResource("1_4y0hx")
+Zone_List = [NodePath("Zone")]
+player = NodePath("Player_Girl")
+
+[node name="Base-Template2" parent="." instance=ExtResource("1_50pdt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.015241742, 0, 0.04002261)
+
+[node name="Zone" parent="." instance=ExtResource("2_8e680")]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -0.21274352, 0.16599917, 1.5678653)
+Connector_name = "Test_Zone"
+Transporting_Scene = "res://Scenes/Overworld area.tscn"
+Zone_location = Vector3(-0.21274352, 0.24463215, 0.95475006)
+
+[node name="Player_Girl" parent="." instance=ExtResource("3_8e680")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1204022, 1.4433113, 0.558712)
+
+[node name="Camera3D" type="Camera3D" parent="Player_Girl"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1.2252518)
+
+[node name="Path3D" type="Path3D" parent="."]
+curve = SubResource("Curve3D_7wycu")
+
+[node name="PatrolEnemy" parent="Path3D" instance=ExtResource("5_7mle0")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.57723, 0.47155195, -2.4799724)
+enemy_data = ExtResource("6_xgmvj")
+patrol_speed = 1.0
+map_id = "1"

@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvlmhnug25i7h"]
+
+[ext_resource type="Texture2D" uid="uid://cdo05b6hy4wxt" path="res://Assets/Sprites/Player.png" id="2_a77vx"]
+
+[node name="PlayerDude" type="Node2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(4, 4)
+texture = ExtResource("2_a77vx")

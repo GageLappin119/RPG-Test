@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://cclpnb7no4emo"]
+
+[ext_resource type="Script" uid="uid://dnincfbsa8t13" path="res://Assets/Resources/Zone_Connector.gd" id="1_elb5a"]
+[ext_resource type="PackedScene" uid="uid://ehchxjk4k3n8" path="res://Assets/3D Assets/Untitled.glb" id="2_q11ip"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ynk22"]
+size = Vector3(2.0032043, 0.7368164, 2.5960083)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3woit"]
+size = Vector3(1, 0.21777344, 0.27722168)
+
+[node name="Zone" type="Area3D"]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+script = ExtResource("1_elb5a")
+
+[node name="Untitled" parent="." instance=ExtResource("2_q11ip")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12440765, -1.1920929e-07, -0.5134697)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.123550415, 0.1315918, -0.32669067)
+shape = SubResource("BoxShape3D_ynk22")
+
+[node name="Exit_Spot" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.31453192, -2.4524608)
+visible = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Exit_Spot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.13917172, 0.39111328, -2.7013538)
+visible = false
+shape = SubResource("BoxShape3D_3woit")
+disabled = true
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

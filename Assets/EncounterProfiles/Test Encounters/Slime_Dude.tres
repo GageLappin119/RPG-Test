@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EncounterProfile" load_steps=4 format=3 uid="uid://bkkbbi8lqpmjd"]
+
+[ext_resource type="Script" uid="uid://cukmkowu0jke8" path="res://Assets/Resources/EnemyData.gd" id="1_vmswy"]
+[ext_resource type="Script" uid="uid://s17e7q011ige" path="res://Assets/Resources/EncounterProfile.gd" id="2_cg7he"]
+[ext_resource type="Resource" uid="uid://hjcjb0dk13px" path="res://Assets/Enemies/Slime Guy.tres" id="2_r8twf"]
+
+[resource]
+script = ExtResource("2_cg7he")
+trigger_enemy = ExtResource("2_r8twf")
+battle_squad = Array[ExtResource("1_vmswy")]([ExtResource("2_r8twf")])
+metadata/_custom_type_script = "uid://s17e7q011ige"

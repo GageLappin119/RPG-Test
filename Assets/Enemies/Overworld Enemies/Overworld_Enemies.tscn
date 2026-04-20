@@ -1,0 +1,14 @@
+[gd_scene load_steps=2 format=3 uid="uid://b1jigf4cap0sb"]
+
+[ext_resource type="Script" uid="uid://55cjbu7qaa72" path="res://Assets/Resources/Over_world_enemy.gd" id="1_hunq3"]
+
+[node name="CharacterBody3D" type="CharacterBody3D"]
+script = ExtResource("1_hunq3")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

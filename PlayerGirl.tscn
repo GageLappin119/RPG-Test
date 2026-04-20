@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3 uid="uid://bqgbnn27ep0xb"]
+
+[ext_resource type="Texture2D" uid="uid://cdo05b6hy4wxt" path="res://Assets/Sprites/Player.png" id="1_si7qe"]
+[ext_resource type="Script" uid="uid://uk2vdvrcxx7v" path="res://Scripts/player_movement.gd" id="1_tql43"]
+[ext_resource type="Resource" uid="uid://vhs5ianbuhfe" path="res://Assets/Resources/Item_Folder/Blueberry_Pie.tres" id="2_j05qj"]
+[ext_resource type="Resource" uid="uid://bxtweu0f8pek1" path="res://Assets/Resources/Item_Folder/Warm_Milk.tres" id="3_cfdmj"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_si7qe"]
+radius = 0.030761719
+height = 0.40859985
+
+[node name="Player_Girl" type="CharacterBody3D" groups=["Player"]]
+wall_min_slide_angle = 0.0
+safe_margin = 0.15
+script = ExtResource("1_tql43")
+cheese = ExtResource("2_j05qj")
+milk = ExtResource("3_cfdmj")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+texture = ExtResource("1_si7qe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.060562134, 0)
+shape = SubResource("CapsuleShape3D_si7qe")
+
+[node name="Button" type="Button" parent="."]
+offset_left = 67.0
+offset_top = 903.0
+offset_right = 235.0
+offset_bottom = 991.0
+text = "Press for Cheese"
+
+[node name="player_stat_dropdown" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="player_hp" type="Label" parent="player_stat_dropdown"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Health: "
+
+[node name="player_mp" type="Label" parent="player_stat_dropdown"]
+layout_mode = 0
+offset_left = 303.0
+offset_top = 2.0
+offset_right = 349.0
+offset_bottom = 25.0
+text = "Magic:"
+
+[node name="player_exp" type="Label" parent="player_stat_dropdown"]
+layout_mode = 0
+offset_left = 658.0
+offset_top = -1.0
+offset_right = 698.0
+offset_bottom = 22.0
+text = "Exp:"
+
+[node name="player_coins" type="Label" parent="player_stat_dropdown"]
+layout_mode = 0
+offset_left = 946.0
+offset_top = 7.0
+offset_right = 989.0
+offset_bottom = 30.0
+text = "Coins:"
+
+[node name="Button2" type="Button" parent="."]
+offset_left = 1609.0
+offset_top = 894.0
+offset_right = 1749.0
+offset_bottom = 963.0
+text = "Press for Milk"
+
+[connection signal="button_up" from="Button" to="." method="_on_button_button_up"]
+[connection signal="button_down" from="Button2" to="." method="_on_button_2_button_down"]

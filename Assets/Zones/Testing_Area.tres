@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=7 format=3 uid="uid://cxfagc7fk5q3x"]
+
+[ext_resource type="Script" uid="uid://s17e7q011ige" path="res://Assets/Resources/EncounterProfile.gd" id="1_p4cre"]
+[ext_resource type="Resource" uid="uid://ds78mxix7fqn6" path="res://Assets/EncounterProfiles/Test Encounters/Test_Encounter.tres" id="2_s51r1"]
+[ext_resource type="Script" uid="uid://cuxx5awunrl2q" path="res://Assets/Resources/ZoneData.gd" id="2_xqxmy"]
+[ext_resource type="Resource" uid="uid://utcw1ck48vdm" path="res://Assets/EncounterProfiles/Test Encounters/2_goomboids.tres" id="3_bi463"]
+[ext_resource type="Resource" uid="uid://bkkbbi8lqpmjd" path="res://Assets/EncounterProfiles/Test Encounters/Slime_Dude.tres" id="4_bi463"]
+[ext_resource type="Resource" uid="uid://ds0uaa2v4mb06" path="res://Assets/EncounterProfiles/Test Encounters/Flying Guys.tres" id="5_285ae"]
+
+[resource]
+script = ExtResource("2_xqxmy")
+zone_name = "Testing Area"
+encounters = Array[ExtResource("1_p4cre")]([ExtResource("2_s51r1"), ExtResource("3_bi463"), ExtResource("4_bi463"), ExtResource("5_285ae")])
+metadata/_custom_type_script = "uid://cuxx5awunrl2q"

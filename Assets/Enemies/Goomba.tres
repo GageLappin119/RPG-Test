@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=7 format=3 uid="uid://bmox5a0gnxd51"]
+
+[ext_resource type="Script" uid="uid://cukmkowu0jke8" path="res://Assets/Resources/EnemyData.gd" id="1_741yk"]
+[ext_resource type="Script" uid="uid://be4mo8bvy4m5f" path="res://Assets/Resources/Attacks.gd" id="1_iftq5"]
+[ext_resource type="Texture2D" uid="uid://6hcs3y5n1i82" path="res://Assets/Sprites/Enemy.png" id="2_tly18"]
+
+[sub_resource type="Resource" id="Resource_2qtmb"]
+script = ExtResource("1_iftq5")
+attack_name = "Head Bonk"
+metadata/_custom_type_script = "uid://be4mo8bvy4m5f"
+
+[sub_resource type="Resource" id="Resource_4rt06"]
+script = ExtResource("1_iftq5")
+metadata/_custom_type_script = "uid://be4mo8bvy4m5f"
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_iftq5"]
+
+[resource]
+script = ExtResource("1_741yk")
+unique_id = "Goomboid_1"
+name = "Goomboid"
+max_hp = 100
+cur_hp = 100
+sprite = ExtResource("2_tly18")
+attack_list = Array[ExtResource("1_iftq5")]([SubResource("Resource_2qtmb"), SubResource("Resource_4rt06")])
+overworld_sprite = ExtResource("2_tly18")
+world_collision_shape = SubResource("BoxShape3D_iftq5")
+elemental_weakness = null
+metadata/_custom_type_script = "uid://cukmkowu0jke8"

@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://goc1fp84gndf"]
+
+[ext_resource type="Script" uid="uid://c7vtc8tqgk7cd" path="res://Scripts/enemy_script.gd" id="1_yyu0n"]
+[ext_resource type="Texture2D" uid="uid://b0on06md5o04l" path="res://Assets/Sprites/Select Arrow.png" id="3_7kagx"]
+
+[node name="Node3D" type="Node3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+script = ExtResource("1_yyu0n")
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7881572, 0)
+texture = ExtResource("3_7kagx")
+
+[node name="Damage_Label" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1063641e-08, 0, 0.2531066)
+visible = false
+text = "asdfasdfasdfasdf"
+font_size = 182

@@ -1,0 +1,122 @@
+[gd_scene load_steps=7 format=3 uid="uid://u0fj1tywmby6"]
+
+[ext_resource type="Script" uid="uid://cvva63gdylhai" path="res://Scripts/battle.gd" id="1_k7uhl"]
+[ext_resource type="PackedScene" uid="uid://dvlmhnug25i7h" path="res://Assets/Player dude.tscn" id="1_udf6e"]
+[ext_resource type="PackedScene" uid="uid://goc1fp84gndf" path="res://Assets/Enemy Dude.tscn" id="2_xo6tu"]
+[ext_resource type="PackedScene" uid="uid://bqgbnn27ep0xb" path="res://PlayerGirl.tscn" id="3_k7uhl"]
+[ext_resource type="Texture2D" uid="uid://cdo05b6hy4wxt" path="res://Assets/Sprites/Player.png" id="5_5lp65"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k7uhl"]
+line_spacing = 4.03
+font_size = 75
+
+[node name="BattleScene" type="Node2D" node_paths=PackedStringArray("menu_rect", "player")]
+script = ExtResource("1_k7uhl")
+menu_rect = NodePath("Base Menu/ColorRect")
+player = NodePath("PlayerDude")
+enemy_scene = ExtResource("2_xo6tu")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(571, 353)
+
+[node name="Base Menu" type="Node2D" parent="."]
+
+[node name="ColorRect" type="ColorRect" parent="Base Menu"]
+offset_left = -391.0
+offset_top = 619.0
+offset_right = 1525.0
+offset_bottom = 893.0
+color = Color(0, 0, 0, 1)
+
+[node name="Attack_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 101.0
+offset_top = 61.0
+offset_right = 141.0
+offset_bottom = 101.0
+
+[node name="Item_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 104.0
+offset_top = 163.0
+offset_right = 144.0
+offset_bottom = 203.0
+
+[node name="Special_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 269.0
+offset_top = 59.0
+offset_right = 309.0
+offset_bottom = 99.0
+
+[node name="Menu_rect" type="ColorRect" parent="Base Menu/ColorRect"]
+layout_mode = 0
+offset_left = 270.0
+offset_top = 158.0
+offset_right = 310.0
+offset_bottom = 198.0
+
+[node name="Label" type="Label" parent="Base Menu"]
+offset_left = -223.0
+offset_top = 686.0
+offset_right = -173.0
+offset_bottom = 709.0
+text = "Attack"
+
+[node name="Label2" type="Label" parent="Base Menu"]
+offset_left = -219.0
+offset_top = 788.0
+offset_right = -169.0
+offset_bottom = 811.0
+text = "Items"
+
+[node name="Label3" type="Label" parent="Base Menu"]
+offset_left = -49.0
+offset_top = 685.0
+offset_right = 6.0
+offset_bottom = 708.0
+text = "Special"
+
+[node name="Header" type="ColorRect" parent="Base Menu"]
+offset_left = -389.0
+offset_top = -188.0
+offset_right = 1528.0
+offset_bottom = -88.0
+color = Color(0.25361875, 0.75694066, 0.68514246, 1)
+
+[node name="Health" type="Label" parent="Base Menu/Header"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 4.0
+offset_right = 133.0
+offset_bottom = 94.0
+text = "HP: "
+label_settings = SubResource("LabelSettings_k7uhl")
+
+[node name="Exp" type="Label" parent="Base Menu/Header"]
+layout_mode = 0
+offset_left = 972.0
+offset_top = 5.0
+offset_right = 1012.0
+offset_bottom = 28.0
+text = "EXP: "
+
+[node name="Label4" type="Label" parent="Base Menu"]
+offset_left = -40.0
+offset_top = 786.0
+offset_right = 15.0
+offset_bottom = 809.0
+text = "Menu"
+
+[node name="Transcript" type="RichTextLabel" parent="Base Menu"]
+offset_left = 640.0
+offset_top = 618.0
+offset_right = 1529.0
+offset_bottom = 895.0
+
+[node name="CharacterBody3D" parent="." instance=ExtResource("3_k7uhl")]
+
+[node name="PlayerDude" parent="." instance=ExtResource("1_udf6e")]
+position = Vector2(-238, 339)
+player_sprite = ExtResource("5_5lp65")
+sprite_scale = Vector2(4, 4)
